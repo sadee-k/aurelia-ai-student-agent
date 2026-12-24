@@ -19,33 +19,93 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    .stApp { background: linear-gradient(135deg, #0b1020 0%, #111a33 55%, #17152e 100%); }
-    [data-testid="stHeader"] { background: rgba(0,0,0,0); }
-    .block-container { padding-top: 2rem; max-width: 1180px; }
+
+<style>
+    .stApp {
+        background: #F3F7FC;
+        color: #183153;
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+
+    [data-testid="stSidebar"] {
+        background: #E8F0FA;
+    }
+
+    .block-container {
+        padding-top: 2rem;
+        max-width: 1250px;
+    }
+
     .hero {
-        padding: 2rem 2.2rem; border-radius: 24px;
-        background: linear-gradient(115deg, rgba(91,74,190,.35), rgba(29,142,160,.20));
-        border: 1px solid rgba(255,255,255,.12); margin-bottom: 1.2rem;
+        padding: 2.5rem;
+        border-radius: 24px;
+        background: linear-gradient(120deg, #123B68, #2479C9);
+        margin-bottom: 1.5rem;
+        box-shadow: 0 8px 25px rgba(30, 90, 150, 0.13);
     }
-    .hero h1 { font-size: 2.6rem; margin: 0; color: #fff; }
-    .hero p { color: #d6dcf5; font-size: 1.05rem; margin-bottom: 0; }
-    .small-muted { color: #aab4d0; }
+
+    .hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        color: white;
+        margin: 0;
+    }
+
+    .hero p {
+        color: #DCEBFA;
+        font-size: 1.05rem;
+    }
+
     div[data-testid="stMetric"] {
-        background: rgba(255,255,255,.045); padding: 1rem;
-        border: 1px solid rgba(255,255,255,.09); border-radius: 16px;
+        background: white;
+        padding: 1.2rem;
+        border: 1px solid #DCE7F3;
+        border-radius: 16px;
+        box-shadow: 0 3px 12px rgba(30, 70, 120, 0.05);
     }
+
     .stButton > button[kind="primary"] {
-        border: 0; border-radius: 12px; font-weight: 700;
-        background: linear-gradient(90deg, #7867e8, #2f9eaa);
+        background: linear-gradient(90deg, #1769AA, #328DE0);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: 700;
+        min-height: 3rem;
+    }
+
+    .stButton > button[kind="primary"]:hover {
+        background: #10558F;
+        color: white;
+    }
+
+    h1, h2, h3 {
+        color: #153D66;
+    }
+
+    p, label, .stMarkdown {
+        color: #294765;
+    }
+
+    .small-muted {
+        color: #647D98;
+    }
+</style>
+
     }
 </style>
 """, unsafe_allow_html=True)
 
 st.markdown("""
 <div class="hero">
-  <h1>🎓 AURELIA</h1>
-  <p>AI Student Survival Agent · Plan smarter. Learn consistently. Reach your goals.</p>
+    <h1>✦ AURELIA</h1>
+    <p>YOUR INTELLIGENT STUDY COMPANION</p>
+    <p>Study smarter. Achieve more. Your personal AI-powered academic planning assistant.</p>
 </div>
+""", unsafe_allow_html=True)
+
 """, unsafe_allow_html=True)
 
 # Secure deployment configuration: add GEMINI_API_KEY under Streamlit Cloud App settings → Secrets.
