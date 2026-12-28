@@ -108,7 +108,7 @@ st.markdown("""
 
 """, unsafe_allow_html=True)
 
-# Secure deployment configuration: add GEMINI_API_KEY under Streamlit Cloud App settings → Secrets.
+# Secure deployment configuration
 try:
     GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
 except Exception:
@@ -118,6 +118,7 @@ MODEL = "gemini-3.5-flash-lite"
 client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
 
 DB_PATH = "aurelia_memory.db"
+
 
 def init_memory():
     with sqlite3.connect(DB_PATH) as conn:
@@ -131,13 +132,24 @@ def init_memory():
                 evaluation TEXT NOT NULL
             )
         """)
+
+
 init_memory()
+
 
 def save_memory(goal, constraints, plan, evaluation):
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute(
-            "INSERT INTO study_plans(created_at, goal, constraints, plan, evaluation) VALUES (?, ?, ?, ?, ?)",
-            (datetime.now().isoformat(timespec="seconds"), goal, constraints, plan, evaluation)
+            """INSERT INTO study_plans
+            (created_at, goal, constraints, plan, evaluation)
+            VALUES (?, ?, ?, ?, ?)""",
+            (
+                datetime.now().isoformat(timespec="seconds"),
+                goal,
+                constraints,
+                plan,
+                evaluation
+            )
         )
 
 def recall_memory(limit=3):
