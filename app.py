@@ -122,19 +122,20 @@ DB_PATH = "aurelia_memory.db"
 
 def init_memory():
     with sqlite3.connect(DB_PATH) as conn:
-        conn.execute("""
-            CREATE TABLE IF NOT EXISTS study_plans (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                created_at TEXT NOT NULL,
-                goal TEXT NOT NULL,
-                constraints TEXT NOT NULL,
-                plan TEXT NOT NULL,
-                evaluation TEXT NOT NULL
-            )
-        """)
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS study_plans ("
+            "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+            "created_at TEXT NOT NULL, "
+            "goal TEXT NOT NULL, "
+            "constraints TEXT NOT NULL, "
+            "plan TEXT NOT NULL, "
+            "evaluation TEXT NOT NULL)"
+        )
 
 
 init_memory()
+
+
 
 
 def save_memory(goal, constraints, plan, evaluation):
