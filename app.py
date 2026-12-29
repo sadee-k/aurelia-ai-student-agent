@@ -106,8 +106,6 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-""", unsafe_allow_html=True)
-
 # Secure deployment configuration
 try:
     GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
