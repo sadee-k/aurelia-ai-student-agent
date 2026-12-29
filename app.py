@@ -490,7 +490,7 @@ Return the complete study plan in clear Markdown.
 
     return call_gemini(prompt)
                        
-def evaluation_agent(goal, plan, hours_per_day, days):
+def evaluation_agent(goal, plan, timetable, hours_per_day, days):
     prompt = f'''
 You are AURELIA's independent and critical Plan Evaluation Agent.
 
@@ -503,6 +503,9 @@ Goal: {goal}
 
 STUDY PLAN:
 {plan}
+
+DAILY TIMETABLE:
+{timetable}
 
 MANDATORY EVALUATION RULES:
 
@@ -661,10 +664,11 @@ activities, subjects and breaks.
 
     return {"timetable": result}
 
-def node_evaluation(state: AureliaState):
+ddef node_evaluation(state: AureliaState):
     result = evaluation_agent(
         state["goal"],
         state["plan"],
+        state.get("timetable", ""),
         state["hours_per_day"],
         state["days"]
     )
@@ -811,10 +815,11 @@ if page == "✨ Create a study plan":
         else:
             try:
                 with st.status("AURELIA's agent team is working...", expanded=True) as status:
-                    st.write("🔎 Academic Analysis Agent")
-                    st.write("📚 Learning Resource Agent")
-                    st.write("🗓️ Study Planning Agent")
-                    st.write("🧪 Independent Evaluation Agent")
+                   st.write("🔎 Academic Analysis Agent")
+                   st.write("📚 Learning Resource Agent")
+                   st.write("🗓️ Study Planning Agent")
+                   st.write("⏰ Daily Timetable Generator")
+                   st.write("🧪 Independent Evaluation Agent")
                     result = run_aurelia(goal, subjects, exam_date, int(days), float(hours_per_day), challenges)
                     status.update(label="AURELIA workflow completed", state="complete", expanded=False)
                 st.session_state["aurelia_result"] = result
