@@ -188,7 +188,7 @@ def validate_study_plan(hours_per_day, days):
     if days <= 0:
         issues.append("The study duration must be positive.")
     if hours_per_day <= 0 or hours_per_day > 10:
-    issues.append("Daily study hours must be greater than 0 and no more than 10.")
+        issues.append("Daily study hours must be greater than 0 and no more than 10.")
     return {
         "valid": len(issues) == 0,
         "issues": issues,
