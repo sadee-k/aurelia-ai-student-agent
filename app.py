@@ -872,20 +872,20 @@ if page == "✨ Create a study plan":
     "Independent Evaluation"
 ])
 
-with tabs[0]:
-    st.markdown(result.get("analysis", "No analysis returned."))
+        with tabs[0]:
+            st.markdown(result.get("analysis", "No analysis returned."))
 
-with tabs[1]:
-    st.markdown(result.get("research", "No learning resources returned."))
+        with tabs[1]:
+            st.markdown(result.get("research", "No learning resources returned."))
 
-with tabs[2]:
-    st.markdown(result.get("plan", "No study plan returned."))
+        with tabs[2]:
+            st.markdown(result.get("plan", "No study plan returned."))
 
-with tabs[3]:
-    st.markdown(result.get("timetable", "No timetable returned."))
+        with tabs[3]:
+            st.markdown(result.get("timetable", "No timetable returned."))
 
-with tabs[4]:
-    st.markdown(result.get("evaluation", "No evaluation returned."))
+        with tabs[4]:
+            st.markdown(result.get("evaluation", "No evaluation returned."))
 
 elif page == "🧠 Previous plans":
     st.subheader("Previous study plans")
@@ -898,8 +898,7 @@ elif page == "🧠 Previous plans":
             with st.expander(f"{i}. {created} — {goal_text[:90]}"):
                 st.caption(constraints)
                 st.markdown(plan_text)
-
-else:
+    else:
     st.subheader("About AURELIA")
     st.markdown("""
     **AURELIA — AI Student Survival Agent** is a hybrid AI student-support system.
