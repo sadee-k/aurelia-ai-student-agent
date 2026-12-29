@@ -804,8 +804,8 @@ if page == "✨ Create a study plan":
         submitted = st.form_submit_button("🚀 Run AURELIA", type="primary", use_container_width=True)
 
     if submitted:
-    subjects = [s.strip() for s in subject_text.split(",") if s.strip()]
-    check = validate_study_plan(hours_per_day, days)
+        subjects = [s.strip() for s in subject_text.split(",") if s.strip()]
+        check = validate_study_plan(hours_per_day, days)
 
     if not goal.strip() or not subjects:
         st.error("Please enter an academic goal and at least one subject.")
