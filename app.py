@@ -265,7 +265,7 @@ def planning_agent(goal, analysis, research, days, hours_per_day, subjects,
     calendar = build_study_calendar(subjects, days, hours_per_day)
 
     if revision_feedback:
-        task_instruction = f"""
+        task_instruction = f'''
 Revise the previous plan using the evaluator's feedback.
 
 Previous plan:
@@ -297,7 +297,7 @@ Make these improvements:
 19. Align topics with the Sri Lankan GCE A/L syllabus.
     Mark uncertain topic alignment for official verification.
 20. Reduce topic overload and use manageable problem sets.
-"""
+'''
     else:
         task_instruction = """
 Create a realistic, achievable and evidence-based study plan.
