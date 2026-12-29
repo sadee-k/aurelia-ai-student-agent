@@ -259,8 +259,6 @@ Include video, practice and reading resources.
 '''
     return call_gemini(prompt)
 
-
-
 def planning_agent(goal, analysis, research, days, hours_per_day, subjects,
                    revision_feedback="", previous_plan=""):
 
@@ -277,63 +275,32 @@ Evaluator feedback:
 {revision_feedback}
 
 Make these improvements:
-1. Include catch-up and weak-topic remediation days every 5 to 7 days.
-2. Use timed sectional papers that fit the available study time.
-3. Never schedule a full 3-hour paper inside a 2-hour block.
-4. Prioritise high-yield weak topics.
-5. Skip lower-priority topics if the student falls behind.
-6. Include regular revision and weekly error-log reviews.
-7. Never exceed the available daily study hours.
-8. Explain changes under REVISION CHANGES MADE.
-9. Include a one-hour diagnostic test at the beginning
-   covering Mathematics, Physics and ICT.
-10. Use Day 6 only for catch-up and remediation.
-    Move the formal topic-pruning audit to Day 13,
-    after diagnostic and sectional-test results.
-11. Ensure every subject is practised at least once
-    every 48 hours, using short revision sessions if needed.
-12. Make Day 1 entirely a diagnostic and preparation day:
-    allocate the four available hours to testing Mathematics,
-    Physics and ICT, marking the answers, and creating an
-    error log. Start normal topic lessons on Day 2.
-
-13. Every ICT study block must include at least 30 minutes
-    of active practice: pseudocode tracing, SQL query writing,
-    programming exercises, or past-paper scenarios.
-    Do not use passive reading as the main activity.
-
-14. Add a mandatory 2-minute eyes-away and stretching break
-    at the 50-minute mark inside every 105-minute study block.
-    This micro-break must be included within the 105 minutes,
-    not added as extra study time.
-
-15. Correct the daily time allocation to exactly 240 minutes:
-    15 minutes error-log review, 100 minutes Subject Block 1,
-    15 minutes rest, 100 minutes Subject Block 2, and
-    10 minutes daily wrap-up. Do not add extra time.
-
-16. Use 100-minute subject blocks throughout the plan.
-    Include the mandatory 2-minute micro-break within each block.
-
-17. Remove the double sectional-test workload on Day 28.
-    Keep the Mathematics sectional test on Day 28.
-    Move the Physics sectional test to Day 26, replacing
-    the Physics final-review block. Keep Day 27 for catch-up.
-
-18. Reduce topic overload. Give each difficult topic a realistic
-    learning objective and a manageable set of problems.
-    Prioritise understanding over completing a long topic list.
-
-19. Align Mathematics, Physics and ICT topics with the
-    Sri Lankan GCE A/L syllabus. Do not invent or assume
-    syllabus coverage. If the exact topic alignment is uncertain,
-    clearly mark it for verification against the official syllabus
-    and prioritise topics supported by diagnostic results.
-
+1. Prioritise weak and high-yield topics.
+2. Include catch-up and remediation every 5 to 7 days.
+3. Use realistic timed sectional papers.
+4. Never schedule a full 3-hour paper inside a 2-hour block.
+5. Include regular revision and weekly error-log reviews.
+6. Never exceed the available daily study hours.
+7. Explain all changes under REVISION CHANGES MADE.
+8. Keep Day 1 entirely for diagnostic testing and preparation.
+9. Use Day 6 only for catch-up and remediation.
+10. Conduct the formal topic-pruning audit on Day 13.
+11. Practise every subject at least once in every 48-hour period.
+12. Include at least 30 minutes of active ICT practice in every ICT block.
+13. Include a 2-minute eyes-away and stretching break
+    at the 50-minute mark inside every 100-minute block.
+14. Use exactly 100-minute subject blocks.
+15. Keep the daily allocation at exactly 240 minutes.
+16. Move the Physics sectional test to Day 26.
+17. Keep Day 27 for catch-up.
+18. Keep the Mathematics sectional test on Day 28.
+19. Align topics with the Sri Lankan GCE A/L syllabus.
+    Mark uncertain topic alignment for official verification.
+20. Reduce topic overload and use manageable problem sets.
 """
     else:
         task_instruction = """
-Create a realistic, achievable study plan.
+Create a realistic, achievable and evidence-based study plan.
 
 IMPORTANT RULES:
 1. Prioritise the student's weakest and highest-yield topics.
@@ -346,61 +313,166 @@ IMPORTANT RULES:
 8. Skip lower-priority marginal topics if the student falls behind.
 9. Include measurable weekly progress targets.
 10. Never exceed the available daily study hours.
+11. Explain changes under REVISION CHANGES MADE if revising.
+12. Prioritise diagnostic evidence over assumed weaknesses.
+13. Use manageable problem sets instead of excessive topic lists.
 """
 
-    prompt = f'''
+    prompt = f"""
 You are AURELIA's Study Planning Agent.
 
 {task_instruction}
 
+STUDENT INFORMATION:
+
 Goal: {goal}
 Analysis: {analysis}
-Resources: {research}
+Research resources: {research}
 Subjects: {subjects}
-Available time: {days} days, {hours_per_day} hours/day.
+Available days: {days}
+Available hours per day: {hours_per_day}
 
 Tool-generated allocation:
 {calendar}
 
-Include:
-1. Overall strategy
-2. Day-by-day or weekly schedule
-3. Daily routine with breaks
-4. Buffer and remediation days
-5. Timed sectional examination schedule
-6. Measurable milestones
-7. Recovery strategy
-8. Progress metrics
+CREATE THE STUDY PLAN WITH THESE SECTIONS:
 
-MANDATORY FINAL SCHEDULE CHECKS:
+1. Overall Strategy
+2. Initial Diagnostic Assessment
+3. Day-by-Day Study Schedule
+4. Daily Routine and Breaks
+5. Weak-Topic Prioritisation
+6. Catch-up and Remediation Schedule
+7. Timed Sectional Examination Schedule
+8. Weekly Progress Milestones
+9. Recovery Strategy
+10. Progress Metrics
+11. REVISION CHANGES MADE (when applicable)
 
-1. On Day 1, use the first 60 minutes for a diagnostic
-   covering Mathematics, Physics and ICT. This hour
-   must be included within the 4-hour daily limit.
+MANDATORY DAILY TIME ALLOCATION:
 
-2. Day 6 is ONLY for catch-up, remediation and reviewing
-   mistakes. Do not conduct the formal topic-pruning audit.
+For every normal study day, use exactly:
 
-3. Conduct the formal weak-topic and topic-pruning audit
-   on Day 13, using diagnostic and sectional-test evidence.
+- 15 minutes: Error-log review
+- 100 minutes: Subject Block 1
+- 15 minutes: Rest
+- 100 minutes: Subject Block 2
+- 10 minutes: Daily wrap-up
 
-4. Every subject must appear at least once in every
-   consecutive 48-hour period.
+TOTAL: EXACTLY 240 MINUTES.
 
-5. Check that all day headings and activities match.
+Do not add extra study sessions or additional breaks.
 
-6. Ensure the daily schedule never exceeds 4 hours.
-   Breaks must be clearly distinguished from study time.
+SUBJECT BLOCK RULES:
 
-7. Make the overall strategy, daily schedule and
-   remediation schedule agree with each other.
+- Every subject block must be exactly 100 minutes.
+- At the 50-minute mark, include a mandatory 2-minute
+  eyes-away and stretching micro-break.
+- This micro-break is INCLUDED within the 100 minutes.
+- The remaining time must be used for active learning.
+- Every ICT block must include at least 30 minutes of
+  active practice, such as SQL, pseudocode, programming
+  exercises or past-paper scenarios.
+- Passive reading must never be the main ICT activity.
+- Include manageable problem sets and measurable objectives.
 
-Never exceed the available daily study hours.
-'''
+DAY-SPECIFIC REQUIREMENTS:
+
+DAY 1 — DIAGNOSTIC AND PREPARATION ONLY
+
+Use all 240 minutes for:
+- Mathematics diagnostic testing.
+- Physics diagnostic testing.
+- ICT diagnostic testing.
+- Marking and analysing answers.
+- Creating a subject-wise error log.
+- Identifying initial weaknesses.
+
+The first 60 minutes must contain diagnostic testing
+covering all three subjects.
+
+Do not begin normal topic lessons on Day 1.
+
+DAY 6 — CATCH-UP ONLY
+
+Use Day 6 exclusively for:
+- Catch-up.
+- Weak-topic remediation.
+- Reviewing previous mistakes.
+- Consolidating previously studied material.
+
+Do not conduct the formal topic-pruning audit.
+
+DAY 13 — FORMAL TOPIC-PRUNING AUDIT
+
+Use diagnostic and sectional-test evidence to:
+- Identify persistent weaknesses.
+- Review topic performance.
+- Prioritise high-yield topics.
+- Remove or defer lower-priority topics.
+- Update the remaining study strategy.
+
+DAY 26 — PHYSICS SECTIONAL TEST
+
+Schedule the Physics sectional test on Day 26.
+It must replace the Physics final-review block,
+not be added as an additional workload.
+
+DAY 27 — CATCH-UP
+
+Keep Day 27 for catch-up and remediation.
+
+DAY 28 — MATHEMATICS SECTIONAL TEST
+
+Keep the Mathematics sectional test on Day 28.
+Do not add a second sectional examination that day.
+
+SUBJECT COVERAGE:
+
+1. Mathematics, Physics and ICT must each appear at least
+   once in every consecutive 48-hour period.
+2. Use short revision sessions when necessary.
+3. Maintain subject coverage without exceeding daily limits.
+4. Align topics with the Sri Lankan GCE A/L syllabus.
+5. Do not invent syllabus topics or claim unverified alignment.
+6. Mark uncertain topic alignment for official verification.
+
+FINAL VALIDATION:
+
+Before presenting the plan, verify:
+
+1. Day 1 is entirely diagnostic and preparation.
+2. Day 6 is exclusively catch-up and remediation.
+3. Day 13 contains the formal topic-pruning audit.
+4. Day 26 contains the Physics sectional test.
+5. Day 27 is reserved for catch-up.
+6. Day 28 contains only the Mathematics sectional test.
+7. Every subject receives practice within each 48-hour period.
+8. Every normal day totals exactly 240 minutes.
+9. Each normal day follows the specified daily allocation.
+10. Every subject block is exactly 100 minutes.
+11. Every subject block includes its 2-minute micro-break.
+12. Every ICT block contains at least 30 minutes of active practice.
+13. No full 3-hour paper is placed inside a 2-hour block.
+14. No activity exceeds the available study time.
+15. All day headings match their actual activities.
+16. The overall strategy, daily schedule and remediation
+    schedule agree with each other.
+17. Topic coverage is realistic and evidence-based.
+
+IMPORTANT:
+Day 1 is a special diagnostic day and is exempt from the
+normal daily routine allocation. It must still total 240 minutes.
+
+If any validation check fails, correct the schedule before
+presenting the final answer.
+
+Return the complete study plan in clear Markdown.
+
+"""
 
     return call_gemini(prompt)
-
-
+                       
 def evaluation_agent(goal, plan, hours_per_day, days):
     prompt = f'''
 You are AURELIA's independent and critical Plan Evaluation Agent.
