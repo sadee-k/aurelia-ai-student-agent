@@ -187,8 +187,8 @@ def validate_study_plan(hours_per_day, days):
     days = int(days)
     if days <= 0:
         issues.append("The study duration must be positive.")
-    if hours_per_day <= 0 or hours_per_day > 24:
-        issues.append("Daily study hours must be greater than 0 and no more than 24.")
+    if hours_per_day <= 0 or hours_per_day > 10:
+    issues.append("Daily study hours must be greater than 0 and no more than 10.")
     return {
         "valid": len(issues) == 0,
         "issues": issues,
@@ -287,8 +287,9 @@ Make these improvements:
 12. Include at least 30 minutes of active ICT practice in every ICT block.
 13. Include a 2-minute eyes-away and stretching break
     at the 50-minute mark inside every 100-minute block.
-14. Use exactly 100-minute subject blocks.
-15. Keep the daily allocation at exactly 240 minutes.
+14. Use flexible subject blocks suited to the available hours.
+15. Keep every day's study time within the student's
+    available daily study hours.
 16. Move the Physics sectional test to Day 26.
 17. Keep Day 27 for catch-up.
 18. Keep the Mathematics sectional test on Day 28.
@@ -347,38 +348,54 @@ CREATE THE STUDY PLAN WITH THESE SECTIONS:
 10. Progress Metrics
 11. REVISION CHANGES MADE (when applicable)
 
-MANDATORY DAILY TIME ALLOCATION:
 
-For every normal study day, use exactly:
+FLEXIBLE DAILY TIME ALLOCATION:
 
-- 15 minutes: Error-log review
-- 100 minutes: Subject Block 1
-- 15 minutes: Rest
-- 100 minutes: Subject Block 2
-- 10 minutes: Daily wrap-up
+The student's available study time is:
+{hours_per_day} hours per day.
 
-TOTAL: EXACTLY 240 MINUTES.
+Total available study minutes:
+{int(hours_per_day * 60)} minutes per day.
 
-Do not add extra study sessions or additional breaks.
+MANDATORY RULES:
+
+1. Adapt the daily schedule to the student's actual
+   available study hours.
+2. Never exceed {int(hours_per_day * 60)} study minutes
+   on any day.
+3. Distribute time between subjects according to
+   weakness, priority and syllabus importance.
+4. Include regular error-log reviews.
+5. Include appropriate rest and refreshment breaks.
+6. Use focused study blocks with short breaks between them.
+7. Include active problem-solving and practice.
+8. Give ICT practical activities sufficient hands-on time.
+9. Do not force a four-hour schedule on students who
+   have more or less available time.
+10. Do not compensate for missed study time by
+    overloading another day.
+11. Keep diagnostic, catch-up and examination days
+    within the same daily time limit.
+12. Clearly show the total study time for each day.
 
 SUBJECT BLOCK RULES:
 
-- Every subject block must be exactly 100 minutes.
-- At the 50-minute mark, include a mandatory 2-minute
-  eyes-away and stretching micro-break.
-- This micro-break is INCLUDED within the 100 minutes.
-- The remaining time must be used for active learning.
-- Every ICT block must include at least 30 minutes of
-  active practice, such as SQL, pseudocode, programming
-  exercises or past-paper scenarios.
-- Passive reading must never be the main ICT activity.
-- Include manageable problem sets and measurable objectives.
+- Use flexible study blocks based on the student's
+  available daily study hours.
+- Break longer sessions into manageable focused blocks.
+- Include short eyes-away and stretching breaks.
+- Include active learning, problem-solving and practice.
+- Every ICT block must include at least 30 minutes
+  of active practical work where appropriate.
+- Avoid excessive passive reading.
+- Include measurable learning objectives.
+- Never exceed the student's available study time.
 
 DAY-SPECIFIC REQUIREMENTS:
 
 DAY 1 — DIAGNOSTIC AND PREPARATION ONLY
 
-Use all 240 minutes for:
+Use the student's available daily study time for:
 - Mathematics diagnostic testing.
 - Physics diagnostic testing.
 - ICT diagnostic testing.
@@ -446,9 +463,10 @@ Before presenting the plan, verify:
 5. Day 27 is reserved for catch-up.
 6. Day 28 contains only the Mathematics sectional test.
 7. Every subject receives practice within each 48-hour period.
-8. Every normal day totals exactly 240 minutes.
-9. Each normal day follows the specified daily allocation.
-10. Every subject block is exactly 100 minutes.
+8. Every normal day stays within the student's available
+   daily study minutes.
+9. Each day follows the flexible daily time allocation.
+10. Study blocks are realistic and include appropriate breaks.
 11. Every subject block includes its 2-minute micro-break.
 12. Every ICT block contains at least 30 minutes of active practice.
 13. No full 3-hour paper is placed inside a 2-hour block.
@@ -459,8 +477,9 @@ Before presenting the plan, verify:
 17. Topic coverage is realistic and evidence-based.
 
 IMPORTANT:
-Day 1 is a special diagnostic day and is exempt from the
-normal daily routine allocation. It must still total 240 minutes.
+Day 1 is a special diagnostic day and is exempt from
+the normal daily routine allocation. It must still remain
+within the student's available daily study time.
 
 If any validation check fails, correct the schedule before
 presenting the final answer.
@@ -600,6 +619,48 @@ def node_planning(state: AureliaState):
     return {"plan": result}
 
 
+def node_timetable(state: AureliaState):
+    prompt = f"""
+You are AURELIA's Daily Timetable Generator.
+
+Create a detailed, realistic daily timetable based on
+the student's approved study plan.
+
+STUDENT INFORMATION:
+Goal: {state["goal"]}
+Subjects: {state["subjects"]}
+Available days: {state["days"]}
+Available study hours per day: {state["hours_per_day"]}
+
+APPROVED STUDY PLAN:
+{state["plan"]}
+
+REQUIREMENTS:
+
+1. Create a separate timetable for every study day.
+2. Include exact starting and ending times for each activity.
+3. Adapt the timetable to the available daily study hours.
+4. Never exceed the student's available study hours.
+5. Include realistic rest, meal and refreshment breaks.
+6. Include active problem-solving and practice.
+7. Include ICT practical activities where appropriate.
+8. Follow the subject priorities in the study plan.
+9. Preserve all diagnostic, catch-up and examination days.
+10. Do not add activities that contradict the study plan.
+11. Ensure the daily timetable is realistic and achievable.
+12. Clearly show the total study time for each day.
+
+Use a sensible daytime schedule and clearly state
+the assumed starting time.
+
+Return the timetable in clear Markdown with time slots,
+activities, subjects and breaks.
+"""
+
+    result = call_gemini(prompt)
+
+    return {"timetable": result}
+
 def node_evaluation(state: AureliaState):
     result = evaluation_agent(
         state["goal"],
@@ -631,24 +692,24 @@ def node_evaluation(state: AureliaState):
         "final_status": status
     }
 
-
 def route_after_evaluation(state: AureliaState):
     if state.get("final_status") == "Revision requested":
         return "revise"
     return "finish"
-
 
 builder = StateGraph(AureliaState)
 
 builder.add_node("analysis", node_analysis)
 builder.add_node("research", node_research)
 builder.add_node("planning", node_planning)
+builder.add_node("timetable", node_timetable)
 builder.add_node("evaluation", node_evaluation)
 
 builder.add_edge(START, "analysis")
 builder.add_edge("analysis", "research")
 builder.add_edge("research", "planning")
-builder.add_edge("planning", "evaluation")
+builder.add_edge("planning", "timetable")
+builder.add_edge("timetable", "evaluation")
 
 builder.add_conditional_edges(
     "evaluation",
@@ -730,7 +791,7 @@ if page == "✨ Create a study plan":
         with c2:
             days = st.number_input("Days available", min_value=1, max_value=365, value=30)
         with c3:
-            hours_per_day = st.number_input("Study hours per day", min_value=0.5, max_value=16.0, value=4.0, step=0.5)
+            hours_per_day = st.number_input("Study hours per day", min_value=0.5, max_value=10.0, value=4.0, step=0.5)
         challenges = st.text_area(
             "Challenges and weak areas",
             value="Difficulty with complex problem-solving and maintaining a consistent study routine.",
@@ -781,15 +842,28 @@ if page == "✨ Create a study plan":
         m1.metric("Days available", inputs.get("days", "—"))
         m2.metric("Hours per day", inputs.get("hours_per_day", "—"))
         m3.metric("Total study hours", f"{total_hours:g} h")
-        tabs = st.tabs(["Situation Analysis", "Learning Resources", "Study Plan", "Independent Evaluation"])
-        with tabs[0]:
-            st.markdown(result.get("analysis", "No analysis returned."))
-        with tabs[1]:
-            st.markdown(result.get("research", "No learning resources returned."))
-        with tabs[2]:
-            st.markdown(result.get("plan", "No study plan returned."))
-        with tabs[3]:
-            st.markdown(result.get("evaluation", "No evaluation returned."))
+        tabs = st.tabs([
+    "Situation Analysis",
+    "Learning Resources",
+    "Study Plan",
+    "Daily Timetable",
+    "Independent Evaluation"
+])
+
+with tabs[0]:
+    st.markdown(result.get("analysis", "No analysis returned."))
+
+with tabs[1]:
+    st.markdown(result.get("research", "No learning resources returned."))
+
+with tabs[2]:
+    st.markdown(result.get("plan", "No study plan returned."))
+
+with tabs[3]:
+    st.markdown(result.get("timetable", "No timetable returned."))
+
+with tabs[4]:
+    st.markdown(result.get("evaluation", "No evaluation returned."))
 
 elif page == "🧠 Previous plans":
     st.subheader("Previous study plans")
