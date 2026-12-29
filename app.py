@@ -546,6 +546,7 @@ print("AURELIA Evaluation Agent upgraded successfully!")
 from typing import TypedDict
 from langgraph.graph import StateGraph, START, END
 
+
 class AureliaState(TypedDict, total=False):
     goal: str
     subjects: list
@@ -557,11 +558,12 @@ class AureliaState(TypedDict, total=False):
     analysis: str
     research: str
     plan: str
+    timetable: str
+    calendar: str
     evaluation: str
     revision_feedback: str
     revision_count: int
     final_status: str
-
 
 def node_analysis(state: AureliaState):
     result = analysis_agent(
