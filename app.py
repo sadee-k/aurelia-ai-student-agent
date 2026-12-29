@@ -664,7 +664,7 @@ activities, subjects and breaks.
 
     return {"timetable": result}
 
-ddef node_evaluation(state: AureliaState):
+def node_evaluation(state: AureliaState):
     result = evaluation_agent(
         state["goal"],
         state["plan"],
