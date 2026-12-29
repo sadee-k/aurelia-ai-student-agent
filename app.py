@@ -804,34 +804,51 @@ if page == "✨ Create a study plan":
         submitted = st.form_submit_button("🚀 Run AURELIA", type="primary", use_container_width=True)
 
     if submitted:
-        subjects = [s.strip() for s in subject_text.split(",") if s.strip()]
-        check = validate_study_plan(hours_per_day, days)
-        if not goal.strip() or not subjects:
-            st.error("Please enter an academic goal and at least one subject.")
-        elif not check["valid"]:
-            st.error(" ".join(check["issues"]))
-        elif not GEMINI_API_KEY:
-            st.error("Gemini API key is not configured yet. Add GEMINI_API_KEY in Streamlit Cloud → App → Settings → Secrets.")
-        else:
-            try:
-                with st.status("AURELIA's agent team is working...", expanded=True) as status:
-                   st.write("🔎 Academic Analysis Agent")
-                   st.write("📚 Learning Resource Agent")
-                   st.write("🗓️ Study Planning Agent")
-                   st.write("⏰ Daily Timetable Generator")
-                   st.write("🧪 Independent Evaluation Agent")
-                    result = run_aurelia(goal, subjects, exam_date, int(days), float(hours_per_day), challenges)
-                    status.update(label="AURELIA workflow completed", state="complete", expanded=False)
-                st.session_state["aurelia_result"] = result
-                st.session_state["aurelia_inputs"] = {
-                    "goal": goal, "subjects": subjects, "exam_date": exam_date,
-                    "days": int(days), "hours_per_day": float(hours_per_day),
-                    "challenges": challenges
-                }
-            except Exception as e:
-                st.error(f"AURELIA could not complete the workflow: {e}")
-                st.info("Check that the Gemini API key is valid and the configured model is available.")
+    subjects = [s.strip() for s in subject_text.split(",") if s.strip()]
+    check = validate_study_plan(hours_per_day, days)
 
+    if not goal.strip() or not subjects:
+        st.error("Please enter an academic goal and at least one subject.")
+
+    elif not check["valid"]:
+        st.error(" ".join(check["issues"]))
+
+    elif not GEMINI_API_KEY:
+        st.error("Gemini API key is not configured yet. Add GEMINI_API_KEY in Streamlit Cloud → App → Settings → Secrets.")
+
+    else:
+        try:
+            with st.status("AURELIA's agent team is working...", expanded=True) as status:
+                st.write("🔎 Academic Analysis Agent")
+                st.write("📚 Learning Resource Agent")
+                st.write("🗓️ Study Planning Agent")
+                st.write("⏰ Daily Timetable Generator")
+                st.write("🧪 Independent Evaluation Agent")
+
+                result = run_aurelia(
+                    goal, subjects, exam_date,
+                    int(days), float(hours_per_day), challenges
+                )
+
+                status.update(
+                    label="AURELIA workflow completed",
+                    state="complete",
+                    expanded=False
+                )
+
+            st.session_state["aurelia_result"] = result
+            st.session_state["aurelia_inputs"] = {
+                "goal": goal,
+                "subjects": subjects,
+                "exam_date": exam_date,
+                "days": int(days),
+                "hours_per_day": float(hours_per_day),
+                "challenges": challenges
+            }
+
+        except Exception as e:
+            st.error(f"AURELIA could not complete the workflow: {e}")
+            st.info("Check that the Gemini API key is valid and the configured model is available.")
     result = st.session_state.get("aurelia_result")
     if result:
         st.divider()
