@@ -898,9 +898,9 @@ elif page == "🧠 Previous plans":
             with st.expander(f"{i}. {created} — {goal_text[:90]}"):
                 st.caption(constraints)
                 st.markdown(plan_text)
-    elif page == "ℹ️ About AURELIA":
-        st.subheader("About AURELIA")
-        st.markdown("""
+elif page == "ℹ️ About AURELIA":
+    st.subheader("About AURELIA")
+    st.markdown("""
     **AURELIA — AI Student Survival Agent** is a hybrid AI student-support system.
 
     - **LangGraph** orchestrates the specialist-agent workflow.
