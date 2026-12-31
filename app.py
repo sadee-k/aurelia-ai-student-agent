@@ -19,8 +19,6 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-
-<style>
     .stApp {
         background: #F3F7FC;
         color: #183153;
@@ -91,9 +89,6 @@ st.markdown("""
 
     .small-muted {
         color: #647D98;
-    }
-</style>
-
     }
 </style>
 """, unsafe_allow_html=True)
@@ -775,6 +770,7 @@ st.sidebar.title("AURELIA")
 st.sidebar.caption("Your AI-powered academic companion")
 page = st.sidebar.radio("Navigate", ["✨ Create a study plan", "🧠 Previous plans", "ℹ️ About AURELIA"])
 
+
 if page == "✨ Create a study plan":
     st.subheader("Build your personalised study plan")
     st.write("Tell AURELIA about your academic goal. Its specialist agents will analyse, research, plan and independently evaluate your schedule.")
@@ -785,26 +781,56 @@ if page == "✨ Create a study plan":
             value="Prepare effectively for my examinations and improve my weakest topics.",
             height=90
         )
+
         subject_text = st.text_input(
             "Subjects (separate with commas)",
             value="Combined Mathematics, Physics, ICT"
         )
+
         c1, c2, c3 = st.columns(3)
+
         with c1:
-            exam_date = st.text_input("Target / exam date", value="In 30 days")
+            exam_date = st.text_input(
+                "Target / exam date",
+                value="In 30 days"
+            )
+
         with c2:
-            days = st.number_input("Days available", min_value=1, max_value=365, value=30)
+            days = st.number_input(
+                "Days available",
+                min_value=1,
+                max_value=365,
+                value=30
+            )
+
         with c3:
-            hours_per_day = st.number_input("Study hours per day", min_value=0.5, max_value=10.0, value=4.0, step=0.5)
+            hours_per_day = st.number_input(
+                "Study hours per day",
+                min_value=0.5,
+                max_value=10.0,
+                value=4.0,
+                step=0.5
+            )
+
         challenges = st.text_area(
             "Challenges and weak areas",
             value="Difficulty with complex problem-solving and maintaining a consistent study routine.",
             height=90
         )
-               submitted = st.form_submit_button("🚀 Run AURELIA", type="primary", use_container_width=True)
+
+        submitted = st.form_submit_button(
+            "🚀 Run AURELIA",
+            type="primary",
+            use_container_width=True
+        )
 
     if submitted:
-        subjects = [s.strip() for s in subject_text.split(",") if s.strip()]
+        subjects = [
+            s.strip()
+            for s in subject_text.split(",")
+            if s.strip()
+        ]
+
         check = validate_study_plan(hours_per_day, days)
 
         if not goal.strip() or not subjects:
@@ -818,58 +844,80 @@ if page == "✨ Create a study plan":
 
         else:
             try:
-                with st.status("AURELIA's agent team is working...", expanded=True) as status:
+                with st.status(
+                    "AURELIA's agent team is working...",
+                    expanded=True
+                ) as status:
+
                     st.write("🔎 Academic Analysis Agent")
                     st.write("📚 Learning Resource Agent")
                     st.write("🗓️ Study Planning Agent")
                     st.write("⏰ Daily Timetable Generator")
-                    st.write("🧪 Independent Evaluation Agent")             
-                result = run_aurelia(
-                    goal, subjects, exam_date,
-                    int(days), float(hours_per_day), challenges
-                )
+                    st.write("🧪 Independent Evaluation Agent")
 
-                status.update(
-                    label="AURELIA workflow completed",
-                    state="complete",
-                    expanded=False
-                )
+                    result = run_aurelia(
+                        goal,
+                        subjects,
+                        exam_date,
+                        int(days),
+                        float(hours_per_day),
+                        challenges
+                    )
 
-            st.session_state["aurelia_result"] = result
-            st.session_state["aurelia_inputs"] = {
-                "goal": goal,
-                "subjects": subjects,
-                "exam_date": exam_date,
-                "days": int(days),
-                "hours_per_day": float(hours_per_day),
-                "challenges": challenges
-            }
+                    status.update(
+                        label="AURELIA workflow completed",
+                        state="complete",
+                        expanded=False
+                    )
 
-        except Exception as e:
-            st.error(f"AURELIA could not complete the workflow: {e}")
-            st.info("Check that the Gemini API key is valid and the configured model is available.")
+                st.session_state["aurelia_result"] = result
+
+                st.session_state["aurelia_inputs"] = {
+                    "goal": goal,
+                    "subjects": subjects,
+                    "exam_date": exam_date,
+                    "days": int(days),
+                    "hours_per_day": float(hours_per_day),
+                    "challenges": challenges
+                }
+
+            except Exception as e:
+                st.error(f"AURELIA could not complete the workflow: {e}")
+                st.info("Check that the Gemini API key is valid and the configured model is available.")
+
     result = st.session_state.get("aurelia_result")
+
     if result:
         st.divider()
         st.subheader("AURELIA Results")
+
         status_value = result.get("final_status", "Completed")
+
         if "Approved" in status_value:
             st.success(f"Workflow status: {status_value}")
         else:
             st.warning(f"Workflow status: {status_value}")
+
         inputs = st.session_state.get("aurelia_inputs", {})
-        total_hours = inputs.get("days", 0) * inputs.get("hours_per_day", 0)
+
+        total_hours = (
+            inputs.get("days", 0)
+            * inputs.get("hours_per_day", 0)
+        )
+
         m1, m2, m3 = st.columns(3)
+
         m1.metric("Days available", inputs.get("days", "—"))
         m2.metric("Hours per day", inputs.get("hours_per_day", "—"))
         m3.metric("Total study hours", f"{total_hours:g} h")
+
         tabs = st.tabs([
-    "Situation Analysis",
-    "Learning Resources",
-    "Study Plan",
-    "Daily Timetable",
-    "Independent Evaluation"
-])
+            "Situation Analysis",
+            "Learning Resources",
+            "Study Plan",
+            "Daily Timetable",
+            "Independent Evaluation"
+        ])
 
         with tabs[0]:
             st.markdown(result.get("analysis", "No analysis returned."))
@@ -885,6 +933,7 @@ if page == "✨ Create a study plan":
 
         with tabs[4]:
             st.markdown(result.get("evaluation", "No evaluation returned."))
+
 
 elif page == "🧠 Previous plans":
     st.subheader("Previous study plans")
