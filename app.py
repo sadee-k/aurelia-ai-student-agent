@@ -801,9 +801,8 @@ if page == "✨ Create a study plan":
             value="Difficulty with complex problem-solving and maintaining a consistent study routine.",
             height=90
         )
-        submitted = st.form_submit_button("🚀 Run AURELIA", type="primary", use_container_width=True)
-
-      if submitted:
+                    submitted = st.form_submit_button("🚀 Run AURELIA", type="primary", use_container_width=True)
+        if submitted:
         subjects = [s.strip() for s in subject_text.split(",") if s.strip()]
         check = validate_study_plan(hours_per_day, days)
 
@@ -812,8 +811,9 @@ if page == "✨ Create a study plan":
 
         elif not check["valid"]:
             st.error(" ".join(check["issues"]))
-    elif not GEMINI_API_KEY:
-        st.error("Gemini API key is not configured yet. Add GEMINI_API_KEY in Streamlit Cloud → App → Settings → Secrets.")
+
+        elif not GEMINI_API_KEY:
+            st.error("Gemini API key is not configured yet. Add GEMINI_API_KEY in Streamlit Cloud → App → Settings → Secrets.")
 
     else:
         try:
